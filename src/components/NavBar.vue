@@ -39,7 +39,7 @@
               </div>
 
               <div class="nav-item d-grid">
-                <router-link to="contact" id="top-contact"  class="nav-link align-self-center" :class="{'btn-redd':$route.path==='/contact'}">
+                <router-link to="/contact" id="top-contact"  class="nav-link align-self-center" :class="{'btn-redd':$route.path==='/contact'}">
                   <img src="/img/call-calling.svg" alt="">
                   <small class="d-block">ارتباط با ما</small>
                 </router-link>

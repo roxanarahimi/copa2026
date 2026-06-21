@@ -1,25 +1,8 @@
 <template>
-<!--  <img src="/img/car.webm" class="w-100 position-fixed car" :style="{ transform: scale,top:carTop,right:carRight }" style="z-index: 20;" alt="">-->
-  <video
-      class="w-100 position-fixed car d-none d-md-block" :style="{ transform: scale,top:carTop,right:carRight }" style="z-index: 2000;"
-      ref="videoRef"
-      muted
-      playsinline
-      preload="auto"
-  >
-    <source src="/img/car.webm" type="video/webm">
-  </video>
- <video
-      class="w-100 position-fixed carM d-md-none " :style="{ transform: scaleM,top:carTopM,right:carRightM }" style="z-index: 2000;"
-      ref="videoRef"
-      muted
-      playsinline
-      preload="auto"
-  >
-    <source src="/img/car.webm" type="video/webm">
-  </video>
+  <img :src="`/img/car/Comp_${String(currentFrame).padStart(5, '0')}.png`" class="w-100 position-fixed car d-none d-md-block" :style="{ transform: scale,top:carTop,right:carRight }" style="z-index: 20;"  >
 
   <div class="wrapper position-relative " :style="{ backgroundColor: bgColor }">
+
     <section id="section--1" class="section"></section>
     <section id="section--2" class="section"></section>
     <section id="section--3" class="section"></section>
@@ -40,9 +23,10 @@
       </div>
 
       <!--        <div class="hero d-grid vh-100 overflow-hidden mx-auto" style="position: fixed; bottom:0; width: 100%">-->
-      <div class="align-self-end mx-auto vh-100 overflow-hidden">
-        <img src="/img/copa.png" class="banner-width d-none d-md-block" style="position: absolute; bottom: 0; right:0;" :style="{ transform: width }">
-        <img src="/img/copam.png" class="banner-width d-md-none"  :style="{ transform: width }">
+      <div class="align-self-end mx-auto vh-100 overflow-hidden position-relative">
+        <img src="/img/copa.png" class="banner-width d-none d-lg-block" style="position: absolute; bottom: 0; right:0;" :style="{ transform: width }">
+        <img src="/img/copaM.png" class="banner-width d-lg-none"  :style="{ transform: width }">
+
       </div>
       <!--        </div>-->
 
@@ -52,7 +36,10 @@
     </div>
 
   </div>
-  <div v-if="content" class="content text-center mx-auto w-100 homeTxt" style="">
+  <div class="position-fixed w-100 " style="top: 0; left: 0;height: 100vh">
+    <img :src="`/img/car/Comp_${String(currentFrame).padStart(5, '0')}.png`" class="w-100 position-absolute car d-md-none" :style="{ transform: scaleM,top:carTopM,right:carRightM }" style="z-index: 20;"  >
+  </div>
+  <div v-if="content" class="content text-center mx-auto w-100 homeTxt" style="z-index: 2000">
     <div class="mx-auto text-justify" style="color:black;max-width: 500px;">
       <h2 class="mx-auto homeTitle text-center">{{ content.titleBlack }}<span class="color-red">{{
           content.titleRed
@@ -66,11 +53,14 @@
     </router-link>
 
   </div>
+  <loader v-if="isLoading"/>
+
 </template>
 
 <script setup>
-import {ref, onMounted, onUnmounted, computed} from "vue";
-
+import {ref, onMounted, onUnmounted, computed, onBeforeMount} from "vue";
+import Loader from "@/components/Loader.vue";
+const isLoading = ref(true)
 const scrollY = ref(0);
 
 const handleScroll = () => {
@@ -116,14 +106,19 @@ const scale = ref('scale(1)');
 const carTop = ref('-10%');
 const carRight = ref('-5%');
 
-const scaleM = ref('scale(1.8)');
+const scaleM = ref('scale(1)');
 const carTopM = ref('60%');
-const carRightM = ref('-12%');
+const carRightM = ref('-5%');
 
 const bgColor = computed(() => {
   if (scrollY.value < height) {
     sunTop.value = '30vh';
     sunRight.value = '5%';
+
+    scaleM.value = 'scale(1.1)';
+    carTopM.value = '60%';
+    carRightM.value = '-5%';
+
     content.value = {};
     document.querySelector('.btn-red')?.classList.remove('btn-red');
     document.querySelector('#top-home')?.classList.add('btn-red');
@@ -141,6 +136,9 @@ const bgColor = computed(() => {
     scale.value = 'scale(0.9)'
     carTop.value = '-7%'
     carRight.value = '-4%'
+    scaleM.value = 'scale(1.1)';
+    carTopM.value = '60%';
+    carRightM.value = '-10%';
     return "#CFE8FF";
   }
   if (scrollY.value < 3 * height) {
@@ -154,6 +152,10 @@ const bgColor = computed(() => {
     scale.value = 'scale(0.9)'
     carTop.value = '-7%'
     carRight.value = '-4%'
+
+    scaleM.value = 'scale(1.3)';
+    carTopM.value = '60%';
+    carRightM.value = '-12%';
     return "#00a7d5";
   }
   if (scrollY.value < 4 * height) {
@@ -166,6 +168,9 @@ const bgColor = computed(() => {
     scale.value = 'scale(0.8)'
     carTop.value = '-6%'
     carRight.value = '-3%'
+    scaleM.value = 'scale(1.3)';
+    carTopM.value = '59%';
+    carRightM.value = '-20%';
     return "#FFBC92";
   }
 
@@ -180,39 +185,71 @@ const bgColor = computed(() => {
   scale.value = 'scale(0.8)'
   carTop.value = '-5%'
   carRight.value = '-3%'
+  scaleM.value = 'scale(1.3)';
+  carTopM.value = '59%';
+  carRightM.value = '-20%';
   return "#104970";
 
 
 });
 
-const videoRef = ref(null)
 
-const handleScroll2 = () => {
-  const video = videoRef.value
-
-  if (!video || !video.duration) return
-
+const totalFrames = 180
+const currentFrame = ref(1)
+const handleScroll3 = () => {
   const maxScroll =
       document.documentElement.scrollHeight - window.innerHeight
 
   const progress = window.scrollY / maxScroll
 
-  video.currentTime = progress * video.duration
+  const frame = Math.min(
+      totalFrames,
+      Math.floor(progress * (totalFrames - 1)) + 1
+  )
+
+  currentFrame.value = frame
+  // if (frame !== currentFrame.value) {
+  //   currentFrame.value = frame
+  // }
 }
 
+onBeforeMount(async () => {
+  // const img0 = new Image();
+  // img0.src='/img/loader.svg'
+  const img1 = new Image();
+  img1.src='/img/copaM.png'
+  const promises = []
 
-onMounted(() => {
-  window.addEventListener("scroll", handleScroll);
-  window.addEventListener('scroll', handleScroll2)
-
-  videoRef.value.addEventListener('loadedmetadata', () => {
-    handleScroll2()
+  for (let i = 1; i <= 180; i++) {
+    promises.push(
+        new Promise(resolve => {
+          const img = new Image()
+          img.onload = resolve
+          img.onerror = resolve
+          img.src = `/img/car/Comp_${String(i).padStart(5, '0')}.png`
+        })
+    )
+  }
+  await Promise.all(promises).then(()=>{
+    isLoading.value=false;
   })
+
+})
+onMounted(() => {
+
+
+  window.addEventListener("scroll", handleScroll);
+  // for (let i = 1; i <= 180; i++) {
+  //   const img = new Image()
+  //   img.src = `/img/car/Comp_${String(i).padStart(5, '0')}.png`
+  // }
+
+  window.addEventListener('scroll', handleScroll3)
 });
 
 onUnmounted(() => {
   window.removeEventListener("scroll", handleScroll);
-  window.removeEventListener('scroll', handleScroll2)
+  // window.removeEventListener('scroll', handleScroll2)
 
 });
 </script>

@@ -132,7 +132,6 @@
 </template>
 <script>
 
-import {defineComponent} from "vue";
 import TheFooter from "@/components/Footer.vue";
 
 export default {

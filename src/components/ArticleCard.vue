@@ -1,21 +1,30 @@
 <template>
-<router-link  to="/article/1" class="">
+<a :href="'/article/'+data.id" class="">
   <div class="a-frame-header d-flex justify-content-between">
-    <div>250 هزار</div>
-    <div>1405/03/21</div>
+<!--    <div>250 هزار</div>-->
+<!--    <div>1405/03/21</div>-->
   </div>
   <div class="a-frame px-2">
-    <img src="/img/article.png" class="w-100" alt="">
+    <img :src="data.image" class="w-100" alt="">
   </div>
   <div class="a-frame-footer">
-    <b>محصول جدید کوپا رسید!</b>
-    <p class="fs-12 text-justify">جدیدترین بیسکوییت کرم‌دار کوپا با طعم توت‌فرنگی وارد بازار شد. تجربه‌ای شیرین و تازه برای دوست‌داران طعم‌های خاص.</p>
+    <b>{{ data.title }}</b>
+    <p class="sf-10 text-end">{{ data.title_en }}</p>
+<!--    <p class="fs-12 text-justify">جدیدترین بیسکوییت کرم‌دار کوپا با طعم توت‌فرنگی وارد بازار شد. تجربه‌ای شیرین و تازه برای دوست‌داران طعم‌های خاص.</p>-->
   </div>
 
-</router-link>
+</a>
 </template>
-<script setup>
+<script>
+export default {
+  props:[ 'data'],
+  setup(){
 
+    return{
+
+    }
+  }
+}
 </script>
 
 <style scoped>

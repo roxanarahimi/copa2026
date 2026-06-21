@@ -29,7 +29,7 @@ const routes = [
     name: 'product',
     props:true,
     params:true,
-    component: () => import(/* webpackChunkName: "products" */ '../views/Product.vue')
+    component: () => import(/* webpackChunkName: "product" */ '../views/Product.vue')
   },
   {
     path: '/contact',
@@ -40,6 +40,13 @@ const routes = [
     path: '/blog',
     name: 'blog',
     component: () => import(/* webpackChunkName: "blog" */ '../views/Blog.vue')
+  },
+  {
+    path: '/article/:id',
+    name: 'article',
+    props:true,
+    params:true,
+    component: () => import(/* webpackChunkName: "article" */ '../views/Article.vue')
   },
 
 ]

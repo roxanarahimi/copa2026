@@ -97,16 +97,18 @@ body {
 
 .frame2 {
     background: #FFFFFF66;
-    overflow-x: hidden;
+    /*overflow-x: hidden;*/
+    /*overflow-y: visible;*/
 }
 
 .frame2 .col-lg-6 {
     text-align: center !important;
     /*overflow-x: hidden;*/
     /*position: relative;*/
+    /*max-width: 400px;*/
 }
 .frame2 .col-lg-6 img {
-    padding: 20px;
+    /*padding: 20px;*/
     /*    position: absolute;*/
     /*    top:-30px;*/
     /*    right:0;*/
@@ -561,7 +563,7 @@ body {
     width: 560px;
     right: calc(50% - 280px);
 }
-@media(max-width: 500px){
+@media(max-width: 900px){
     .top-nav-wrapper {
         padding: 0 15px;
         height: 78px;
@@ -665,4 +667,51 @@ img{
         margin: 0 auto;
     }
 
+}
+
+
+@keyframes rotate {
+    0% {
+        transform: rotate(360deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+.spinner {
+    animation: rotate 1s infinite linear;
+    animation-iteration-count: infinite;
+    position: absolute;
+    width: 20px !important;
+    top: calc(50% - 10px);
+    right: calc(50% - 10px);
+}
+
+.page-loader-wrapper {
+    position: fixed !important;
+    top: 0;
+    right: 0;
+    width: 100vh;
+    height: 100%;
+    z-index: 100000;
+    transition: all 3s ease;
+    background: white;
+    /*background: radial-gradient(circle,rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.90) 70%, transparent 100%);*/
+}
+
+.loader {
+    width: 20px;
+    height: 20px;
+    position: fixed;
+    z-index: 20000;
+    right:calc(50% - 10px);
+    top: 50%;
+    filter: drop-shadow(1px 1px 12px rgba(255, 255, 255, 0.5));
+    animation: rotate 1s infinite linear;
+    transition: all 5s ease;
+}
+
+.stop-scrolling {
+    height: 100vh !important;
+    overflow: hidden !important;
 }
