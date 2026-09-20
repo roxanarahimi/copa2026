@@ -2,15 +2,15 @@
   <div class="container-fluid m-0 px-0 row justify-content-center bg-1">
 
     <div class="row justify-content-center " v-if="data">
-      <div  class="col-5  justify-content-center">
+      <div  class="col-11 col-lg-5  justify-content-center">
         <div class="image text-center w-100  mb-5" style="padding-top: 130px;">
           <img :src="data.image" class="border border-white rounded rounded-3" alt="">
         </div>
       </div>
 
 
-      <div class="col-11 px-5 mb-3 row justify-content-center">
-        <div class="col-8">
+      <div class="col-lg-11 px-lg-5 row justify-content-center">
+        <div class="col-lg-8 mb-3">
           <div class="box p-3">
             <div class="header text-lg-start">
               <img src="/img/making.svg" width="150px" alt="">
@@ -21,7 +21,7 @@
             </div>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col-lg-4 mb-3">
           <div class="box p-3">
             <div class="header text-lg-start">
               <img src="/img/ingredients.svg" width="150px" alt="">
@@ -33,8 +33,8 @@
           </div>
         </div>
       </div>
-      <div class="col-11 px-5 mb-3 row justify-content-center">
-        <div class="col-8">
+      <div class="col-lg-11 px-lg-5 row justify-content-center">
+        <div class="col-lg-8 mb-3">
           <div class="box p-3">
             <div class="header pb-5 text-lg-start">
               <img src="/img/comments.svg" width="150px" alt="">
@@ -43,7 +43,7 @@
             </div>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col-lg-4 mb-3">
           <div class="box p-3">
             <div class="header text-lg-start">
               <img src="/img/sendcomment.svg" width="150px" alt="">
@@ -84,7 +84,7 @@
           </div>
         </div>
       </div>
-      <div class="col-11 px-5 mb-3 row justify-content-center">
+      <div class="col-lg-11 px-lg-5 mb-3 row justify-content-center">
        <div class="text-center mb-5">
          <img src="/img/sugg.svg"  width="200px" alt="">
          <p>کوپا با ارائه دستور پخت‌های متنوع، تجربه‌ای لذت‌بخش از طعم‌های ایرانی را به شما هدیه می‌دهد</p>

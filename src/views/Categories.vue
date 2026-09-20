@@ -19,10 +19,10 @@
           <div class="col-lg-6 text-start p-5 h-100">
             <p class="title_en">{{ item.title_en }}</p>
             <p class="title_extra_bold">{{ item.title }}</p>
-            <div class="btn-redd d-inline-block p-2">
+            <router-link to="/category/1" class="btn-redd d-inline-block p-2">
               <img src="/img/box.svg" alt="">
               <small>مشاهده محصولات</small>
-            </div>
+            </router-link>
           </div>
         </div>
       </div>

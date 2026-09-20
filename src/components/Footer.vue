@@ -1,5 +1,5 @@
 <template>
-  <footer>
+  <footer class="p-5" style="background-color: #FFEAD2">
     <div class="row justify-content-center">
       <div class="row px-0 justify-content-center footer-sm-bg">
         <div class="row  justify-content-center">
@@ -44,7 +44,7 @@
           <div class="col-12 row m-0 footer-frame2 ">
             <div class="col-md-4 footer-border-left footer-border-bottom mb-3 mb-md-0">
               <img class="d-none d-md-block w-100 mb-3" src="/img/Links%20Header.svg" alt="">
-              <img class="d-md-none w-100 mb-3" src="/img/Links%20Header2.svg" alt="">
+              <img class="d-md-none w-100 mb-3 mt-5" src="/img/Links%20Header2.svg" alt="">
               <div class="links mb-3 mb-md-0">
                 <router-link to="/categories" class="d-block footer-link  w-100">
                   <div class="d-flex justify-content-between py-3 border-bottom">
