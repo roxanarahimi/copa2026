@@ -8,12 +8,11 @@
     </div>
     </div>
 
-    <div class="d-flex mb-3" v-for="(item, index) in data">
-      <div class="frame2-right"></div>
-      <div class="frame2 w-100 my-3">
-        <div class="row justify-content-between "  :class="{'flex-row-reverse':index%2==0}">
-          <div class="col-lg-6 text-end position-relative " :class="item.class">
-            <img :src="item.image" class="cat-img" alt="">
+    <div class="d-flex mb-3 " v-for="(item, index) in data">
+      <div class="frame2 w-100 my-3 ofx rounded rounded-5">
+        <div class="row justify-content-between px-2 "  :class="{'flex-row-reverse':index%2==0}">
+          <div class="col-lg-6 text-end position-relative ofx" :class="item.class">
+            <img :src="item.image" class="cat-img pt-5" alt="">
 
           </div>
           <div class="col-lg-6 text-start p-5 h-100">
@@ -26,7 +25,6 @@
           </div>
         </div>
       </div>
-      <div class="frame2-left"></div>
     </div>
     <the-footer />
 

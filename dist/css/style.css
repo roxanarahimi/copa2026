@@ -1,12 +1,12 @@
 body, html {
     width: 100%;
-    /*max-width: 1320px;*/
     margin: 0 auto;
     direction: rtl !important;
     text-align: right !important;
     scroll-behavior: smooth;
     background-color: transparent;
     height: auto;
+    max-width: 1320px;
     overflow-x: hidden !important;
 }
 
@@ -321,9 +321,77 @@ footer {
         margin: 0 auto;
     }
 }
+
+.nav-item {
+    cursor: pointer;
+}
+
+.btn-red {
+    background-image: linear-gradient(45deg, #ED1B24 0%, #ED1B2499 60%);
+    color: white !important;
+    border-radius: 16px;
+    padding: 12px 25px;
+
+    cursor: pointer;
+
+}
+
+.top-nav {
+
+}
+.inner-nav {
+    width: 400px;
+}
+.top-nav-wrapper{
+    padding: 10px 30px;
+    height: 78px;
+    top: 40px;
+    background: #FFFFFF57;
+    border: 1px solid white;
+    border-radius: 28px;
+    width: 560px;
+    right: calc(50% - 280px);
+}
 @media (max-width: 700px) {
-   .h-1{
-       min-height: 40vh;
+    .ofx{
+        overflow: hidden !important;
+    }
+    .nav-item {
+        cursor: pointer;
+        min-width: 40px;
+        padding:0 !important;
+        margin:0 !important
+    }
+    .nav-link small {
+        font-size: 10px !important;
+    }
+    .inner-nav {
+        width: 295px;
+    }
+    .top-nav-wrapper{
+        padding: 10px;
+        height: 70px;
+        top: 40px;
+        background: #FFFFFF57;
+        border: 1px solid white;
+        border-radius: 28px;
+        width: 94% !important;
+        right: 3% !important;
+    }
+   .nav-link img{
+   width: 20px !important;
+    }
+    .btn-red {
+        background-image: linear-gradient(45deg, #ED1B24 0%, #ED1B2499 60%);
+        color: white !important;
+        border-radius: 16px;
+        padding: 5px 5px !important;
+        cursor: pointer;
+
+    }
+
+    .h-1{
+       min-height: 35vh;
        height: auto !important;
     }
     .h-1 div{
@@ -436,47 +504,13 @@ a {
     /*color: gray;*/
 }
 
-.btn-redd, .btn-redd object {
-    background-image: linear-gradient(45deg, #ED1B24 0%, #ED1B2499 60%);
-    color: white !important;
-    border-radius: 16px;
-    padding: 12px;
-    cursor: pointer;
-}
+
 
 svg {
     fill: white !important;
 }
 
-.btn-red {
-    background-image: linear-gradient(45deg, #ED1B24 0%, #ED1B2499 60%);
-    color: white !important;
-    border-radius: 16px;
-    padding: 12px 25px;
-
-    cursor: pointer;
-
-}
-
-.btn-red2 {
-    background-image: linear-gradient(45deg, #ED1B24 0%, #ED1B2499 60%);
-    color: white !important;
-    border-radius: 16px;
-    padding: 6px 12px;
-    cursor: pointer;
-
-}
-
-.btn-gray {
-    background-color: rgba(0, 0, 0, 0.05);
-    border-radius: 16px;
-    padding: 6px 12px;
-    color: black;
-    cursor: pointer;
-
-}
-
-.btn-red, .btn-redd, .nav-link.btn-red, .nav-link.btn-redd {
+.btn-red, .nav-link.btn-red{
     color: white !important;
 }
 
@@ -484,20 +518,7 @@ svg {
     fill: white !important;
 }
 
-.side-nav-inner {
-    width: 148px;
-    /*height: 78px;*/
-    /*background-image: radial-gradient(#FFFFFF 0%, #FFFFFF57 34%);*/
-    background: #FFFFFF57;
-    border: 1px solid white;
-    border-radius: 28px;
-    padding: 16px !important;
-    font-size: 12px !important;
-}
 
-.nav-item {
-    cursor: pointer;
-}
 
 p {
     margin-bottom: 0 !important
@@ -553,53 +574,8 @@ body {
     position: fixed; top:150px; right:0
 }
 
-.top-nav {
-    /*width: 766px;*/
-    /*width: 560px;*/
-    /*!*right: calc(50% - 385px);*!*/
-    /*right: calc(50% - 280px);*/
-
-}
-.inner-nav {
-    width: 400px;
-}
-.top-nav-wrapper{
-    padding: 0 30px;
-    height: 78px;
-    top: 40px;
-    background: #FFFFFF57;
-    border: 1px solid white;
-    border-radius: 28px;
-    width: 560px;
-    right: calc(50% - 280px);
-}
 @media(max-width: 900px){
-    .top-nav-wrapper {
-        padding: 0 15px;
-        height: 78px;
-        top: 40px;
-        background: #FFFFFF57;
-        border: 1px solid white;
-        border-radius: 28px;
-        scrollbar-width: none;
-        right: calc(50% - 160px);
-        width: 320px;
 
-    } .top-nav {
-          /*width: 766px;*/
-          /*overflow-x: scroll;*/
-          scrollbar-width: none;
-          overflow: hidden;
-
-      }
-
-    .inner-nav {
-        width: 350px;
-        /**/
-        /*width: max-content;*/
-        transition: transform .3s ease;
-
-    }
     .fixed-part-hero {
         top: 0;
         right: 0;
@@ -672,6 +648,7 @@ img{
     }
 }
 @media(max-width: 500px) {
+
     .img-title{
         width: 80%;
         margin: 0 auto;

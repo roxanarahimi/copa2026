@@ -3,7 +3,7 @@
     <div v-for="(item,index) in products " :key="index">
       <div class="row p-0 m-0 vh-100 w-100 flex-row" :class="{'flex-lg-row-reverse justify-content-end': index%2===1,'justify-content-end': index%2===0}" :style="item.style">
         <div class="col-md-6 row d-grid h-1 h-100 p-0 m-0">
-          <div class="col-md-7 align-self-center mx-auto text-light p-4 p-md-0">
+          <div class="col-md-7 align-self-center mx-auto text-light px-4 p-md-0">
             <h3 class="mb-3" style="font-family: 'IranYekan extrabold' !important;">{{item.titre}}</h3>
             <p class="text-justify">{{item.text}}</p>
           </div>

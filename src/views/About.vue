@@ -23,7 +23,7 @@
             و خلاقیت را در قالب هر محصول به جهان معرفی می‌کند.</p>
 
         </div>
-        <img src="/img/vision.png" class="col-md-8 mb-3" alt="">
+        <img src="/img/vision.webp" class="col-md-8 mb-3" alt="">
 
       </div>
     </div>
@@ -35,7 +35,7 @@
             نهایی مصرف‌کننده. کوپا فقط
             بیسکوییت نمی‌سازد، ما حس خوب زندگی را می‌سازیم</p>
         </div>
-        <img src="/img/about-3.png" class="w-100" alt="">
+        <img src="/img/about-3.webp" class="w-100" alt="">
         <div class="d-none d-md-block position-absolute col-md-4" style="top:0; left:10%">
           <img src="/img/title1.svg" alt="">
           <p class="section-text">مأموریت ما خلق لحظه‌هایی شیرین و لذت‌بخش است؛ از دل بهترین مواد اولیه تا تجربه‌ی نهایی
@@ -79,25 +79,23 @@
       <div v-for="item in values" class="col-6 col-md-3 p-0">
         <div class="position-relative w-100">
           <img :src="item.image" class="w-100" alt="">
-          <div class="position-absolute bottom-0 right-0 fs-12 text-center value-text">
-            <b>{{ item.title }}</b>
-            <p>{{ item.text }}</p>
+          <div class="w-100 position-absolute bottom-0 right-0 fs-12 text-center value-text">
+            <b class="d-block w-100 text-center">{{ item.title }}</b>
+<!--            <p>{{ item.text }}</p>-->
           </div>
         </div>
       </div>
     </div>
-    <div class="col-11">
-
-
-      <div class="row justify-content-center">
-        <div class="col-md-12 text-center ">
+    <div class="col-11 ">
+      <div class="row justify-content-center ">
+        <div class="col-md-12 text-center mb-5">
           <img class="img-title" src="/img/title6.svg" alt="">
         </div>
-        <p class="section-text ">
+        <p class="section-text mb-5">
           محصولات کوپا بر اساس سخت‌گیرانه‌ترین استانداردهای ملی و بین‌المللی تولید می‌شوند — از انتخاب مواد اولیه تا
           کنترل نهایی کیفیت، هر مرحله زیر نظر متخصصان انجام می‌شود.
         </p>
-        <div class="row py-5">
+        <div class="row ">
           <div class="s-section col-12 justify-content-md-between row">
             <div v-for="item in standards" class=" col-6 col-md-2 text-center d-grid">
               <img width="45px" :src="item.image" class="align-self-end mx-auto">
@@ -122,9 +120,9 @@ export default {
     // ۱۲۳۴۵۶۷۸۹۰
     const achievements = [
       {icon: '', count: '۱۰', title: 'جایزه و نشان', text: 'همکاری با جشنواره‌های غذایی ایران'},
-      {icon: '', count: '۵۰', title: 'محصول متنوع', text: 'ویفر، بیسکوییت، شکلات و نوشیدنی'},
-      {icon: '', count: '۲۰', title: 'سال تجربه', text: 'سال‌ها طعم‌آفرینی با کیفیت و نوآوری'},
-      {icon: '', count: '۵۰۰', title: 'نیروی انسانی', text: 'تیمی خلاق و عاشق طعم خوب'},
+      {icon: '', count: '۱۰۰', title: 'محصول متنوع', text: 'ویفر، بیسکوییت، شکلات و نوشیدنی'},
+      {icon: '', count: '۱۰', title: 'سال تجربه', text: 'سال‌ها طعم‌آفرینی با کیفیت و نوآوری'},
+      {icon: '', count: '۲۰۰۰', title: 'نیروی انسانی', text: 'تیمی خلاق و عاشق طعم خوب'},
     ];
     const values = [
       {
@@ -149,9 +147,9 @@ export default {
       },
     ];
     const standards = [
-      {image: 'img/standard.svg', width: '45px', text: 'تأیید انطباق محصول با مقررات کیفیت و ایمنی ملی ایران.'},
       {image: 'img/sib.svg', width: '60px', text: 'نشانه‌ای از سلامت، بهداشت و ایمنی مصرف محصول.'},
       {image: 'img/halal.svg', width: '50px', text: 'تأیید تولید و مواد اولیه مطابق با اصول شرعی و اسلامی.'},
+      {image: 'img/standard.svg', width: '45px', text: 'تأیید انطباق محصول با مقررات کیفیت و ایمنی ملی ایران.'},
       {image: 'img/iso.svg', width: '55px', text: 'استاندارد بین‌المللی مدیریت ایمنی مواد غذایی.'},
       {image: 'img/haccp.svg', width: '50px', text: 'سیستم کنترل خطرات و ایمنی در فرایند تولید مواد غذایی.'},
     ];

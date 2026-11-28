@@ -2,18 +2,16 @@
   <div class="position-relative w-100">
 
     <router-view/>
-    <nav-bar-1 v-if="$route.path==='/'"/>
-    <nav-bar-2 v-else-if=" $route.path!=='/blog'"/>
+    <nav-bar/>
   </div>
 
 </template>
 
 <script>
-import NavBar1 from "@/components/NavBarHome.vue";
-import NavBar2 from "@/components/NavBar.vue";
+import NavBar from "@/components/NavBar.vue";
 
 export default {
-  components: {NavBar1, NavBar2},
+  components: {NavBar},
   setup() {
     const info = {
       "articles":
@@ -342,17 +340,17 @@ export default {
               "created_at": "2023-08-16 12:26:15",
               "updated_at": "2023-08-16 12:26:38"
             },
-            {
-              "id": "3",
-              "parent_id": "0",
-              "title": "نان",
-              "title_en": null,
-              "title_ar": "خبز",
-              "image": null,
-              "active": "1",
-              "created_at": "2023-08-16 12:26:15",
-              "updated_at": "2023-08-16 12:26:38"
-            },
+            // {
+            //   "id": "3",
+            //   "parent_id": "0",
+            //   "title": "نان",
+            //   "title_en": null,
+            //   "title_ar": "خبز",
+            //   "image": null,
+            //   "active": "1",
+            //   "created_at": "2023-08-16 12:26:15",
+            //   "updated_at": "2023-08-16 12:26:38"
+            // },
             {
               "id": "4",
               "parent_id": "0",
