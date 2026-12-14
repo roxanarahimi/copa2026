@@ -2,12 +2,12 @@
   <div class="container-fluid m-0 px-0 row justify-content-center bg-1 overflow-x-hidden">
     <div class="" style="background: url('/img/blog.png') center center no-repeat; min-height: 660px;background-size: cover">
       <div class="row  d-grid justify-content-center h-100" style="background: linear-gradient(0deg, #feedd8 5%, rgba(254, 237, 216, 0) 100%);padding-top:200px;">
-        <nav-bar/>
+
       <div class="row mx-auto ">
         <div class="row col-lg-10 mb-4">
-          <div class="col-lg-6 px-0 px-lg-2 blog-titles">
-            <h1 class="title_extra_black color-red">دنیــــــــــــای کوپا</h1>
-            <h2>فراتر از طـــــــــــــــــعم!</h2>
+          <div class="col-lg-6 px-0 px-lg-2 blog-titles" >
+            <h1 class="title_extra_black color-red" style="font-family: IranYekanExtraBlack !important">دنیــــــــــــای کوپا</h1>
+            <h2 style="font-family: IranYekanExtraBlack !important">فراتر از طـــــــــــــــــعم!</h2>
             <p>از تازه‌ترین اخبار تا خوش‌طعم‌ترین دستورها؛<br> همه چیز درباره دنیای بیسکوییتی
               کوپا اینجاست</p>
           </div>
@@ -15,13 +15,13 @@
         <div class="align-self-end px-5 mb-3 mx-auto" style="max-width: 80%">
           <div class="row px-5 justify-content-center">
             <div class="row col-lg-10 justify-content-center">
-              <div class="col-10 p-2 col-lg-8 box rounded-bottom-0 border-bottom-0">
-                <div class="d-flex justify-content-center">
-                  <!--                  <div class="btn-purple mx-2">مقالات</div>-->
-                  <!--                  <div class="btn-white mx-2">اخبار</div>-->
-                  <div class="btn-purple mx-2">دستور پخت</div>
-                </div>
-              </div>
+<!--              <div class="col-10 p-2 col-lg-8 box rounded-bottom-0 border-bottom-0">-->
+<!--                <div class="d-flex justify-content-center">-->
+<!--                  &lt;!&ndash;                  <div class="btn-purple mx-2">مقالات</div>&ndash;&gt;-->
+<!--                  &lt;!&ndash;                  <div class="btn-white mx-2">اخبار</div>&ndash;&gt;-->
+<!--                  <div class="btn-purple mx-2">دستور پخت</div>-->
+<!--                </div>-->
+<!--              </div>-->
               <div class="col-12 p-2 box justify-content-start" style="max-width:100%;overflow-x: scroll;        scrollbar-width: none;">
                 <div class="d-flex justify-content-lg-center" style="width: auto; min-width: 100%">
                   <div class="btn-red mx-2" @click="getData('')" id="cat_all">همه</div>

@@ -1,4 +1,5 @@
 <template>
+   <categories v-show="showCategories"/>
     <div class="top-nav-wrapper" style="z-index: 2000;" :class="{'position-fixed': route.name == 'home','position-absolute': route.name != 'home'}">
       <div class="top-nav">
         <div>
@@ -8,32 +9,32 @@
             <div class="d-flex justify-content-between">
               <nav class="inner-nav d-flex justify-content-between align-self-center p-0">
                 <div class="nav-item d-grid">
-                  <a href="/" id="top-home" class="nav-link align-self-center btn-red">
+                  <a href="/" id="top-home" class="nav-link align-self-center" :class="{'btn-red':route.name==='home'}">
                     <img src="/img/home.svg"  alt="">
                     <small class="d-block">خانه</small>
                   </a>
                 </div>
                 <div class="nav-item d-grid">
-                  <a href="/about" id="top-about" class=" nav-link align-self-center">
+                  <a href="/about" id="top-about" class=" nav-link align-self-center"  :class="{'btn-red':route.name==='about'}">
                     <img src="/img/profile.svg" alt="">
                     <small class="d-block">درباره ما</small>
                   </a>
                 </div>
                 <div class="nav-item d-grid">
-                  <a href="/categories" id="top-products" class="nav-link align-self-center">
+                  <div @click="categoriesToggle" id="top-products" class="nav-link align-self-center"  :class="{'btn-red':route.name==='category'}">
                     <img src="/img/box.svg" alt="">
                     <small class="d-block">محصولات</small>
-                  </a>
+                  </div>
                 </div>
 
                 <div class="nav-item d-grid">
-                  <a href="/contact" id="top-contact" class="nav-link align-self-center">
+                  <a href="/contact" id="top-contact" class="nav-link align-self-center"  :class="{'btn-red':route.name==='contact'}">
                     <img src="/img/call-calling.svg" alt="">
                     <small class="d-block">ارتباط با ما</small>
                   </a>
                 </div>
                 <div class="nav-item d-grid">
-                  <a href="/blog" id="top-blog" class="nav-link align-self-center">
+                  <a href="/blog" id="top-blog" class="nav-link align-self-center"  :class="{'btn-red':route.name==='blog'}">
                     <img src="/img/note-2.svg" alt="">
                     <small class="d-block">بلاگ</small>
                   </a>
@@ -42,7 +43,8 @@
             </div>
 
             <div class="d-grid h-100">
-                <img src="/img/logo.png" class="align-self-center d-inline-block mx-lg-3" width="60px" height="auto" alt="">
+                <img src="/img/logo.png" class="align-self-center d-inline-block img-fluid d-none d-md-block" width="60px"  alt="">
+                <img src="/img/logo.png" class="align-self-center d-inline-block img-fluid d-md-none" width="50px"  alt="">
             </div>
           </div>
 
@@ -57,8 +59,11 @@
 </template>
 <script>
 import {useRoute} from "vue-router";
+import Categories from "@/components/Categories.vue";
+import {onMounted, ref} from "vue";
 
 export default {
+  components: {Categories},
   setup() {
     const route = useRoute()
     const navToggle = (id, n) => {
@@ -77,6 +82,10 @@ export default {
       // document.querySelector('#side-'+id)?.classList.add('btn-red2');
 
     }
+    const showCategories = ref(false)
+    const categoriesToggle = ()=>{
+      showCategories.value = !showCategories.value;
+    }
     const scrollNav = (dir)=>{
       let offset = 0;
 
@@ -89,8 +98,15 @@ export default {
       document.querySelector('.inner-nav').style.transform =
           `translateX(${offset}px)`;
     }
+    onMounted(()=>{
+      document.querySelectorAll('.category').forEach((cat)=>{
+        cat.addEventListener('click', ()=>{
+          showCategories.value = false;
+        })
+      })
+    })
     return {
-      navToggle,scrollNav,route
+      navToggle,scrollNav,route, showCategories, categoriesToggle
     }
   }
 }

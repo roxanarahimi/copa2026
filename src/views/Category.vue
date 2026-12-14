@@ -1,18 +1,20 @@
 <template>
-  <div class="container-fluid p-0 m-0">
-    <div v-for="(item,index) in products " :key="index">
-      <div class="row p-0 m-0 vh-100 w-100 flex-row" :class="{'flex-lg-row-reverse justify-content-end': index%2===1,'justify-content-end': index%2===0}" :style="item.style">
-        <div class="col-md-6 row d-grid h-1 h-100 p-0 m-0">
-          <div class="col-md-7 align-self-center mx-auto text-light px-4 p-md-0">
-            <h3 class="mb-3" style="font-family: 'IranYekan extrabold' !important;">{{item.titre}}</h3>
-            <p class="text-justify">{{item.text}}</p>
-          </div>
+  <div class="container-fluid  p-0 m-0 bg-gradient-main w-100" >
+    <div class="cat_bg w-100">
+    <div class="row p-5 justify-content-center" style="padding-top:120px !important">
+      <div v-for="p in products" class="col-12 col-md-6 col-lg-4 p-5">
+        <div class="row rounded rounded-circle  mx-auto w-100" style="background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        rgba(255, 255, 255, 0.8) 35%,
+        rgba(255,255,255,0.14) 60%,
+        rgba(255, 255, 255, 0) 100%
+    ); width: 70%;">
+          <img :src="p.image" width="100%"  alt="">
+          <p class="w-100 text-center" style="font-family: IranYekanExtraBlack !important">{{ cat.title }} با طعم  {{  p.flavor}}</p>
         </div>
-        <div class="col-md-6 p-0 ps-md-5 m-0 d-grid h-2 h-100 p-0 m-0 overflow-y-hidden">
-          <img :src="item.image" class="w-100 align-self-end d-none d-md-block mt-5" alt="">
-          <img :src="item.imagem" class="w-100 align-self-end d-md-none" alt="">
-        </div>
-      </div>
+       </div>
+    </div>
     </div>
   </div>
   <the-footer />
@@ -20,61 +22,98 @@
 </template>
 <script>
 import TheFooter from "@/components/Footer.vue";
+import {onBeforeMount, ref} from "vue";
+import {useRoute} from "vue-router";
 
 export default {
   components: {TheFooter},
   setup() {
-    const products = [
-      {
-        image: '/img/ocopa-white.png',
-        imagem: '/img/ocopa-white-m.png',
-        titre: 'این شروع یه بازی خوش‌طعمه',
-        style: 'background: radial-gradient(100% 115.67% at 100% 0%, #5E94F5 0%, #2058BD 100%);',
-        details: ['', ''],
-        link: '',
-        text: 'وقتی زندگی پر از لحظه‌های تکراریه، یه گاز از اوکوپا میتونه شروع یه بازی تازه باشه ، بازی اوکوپا از دل مواد اولیه با کیفیت و پودر کاکائوی واقعی بیرون میاد و بهت یه بافت ترد و هیجان‌انگیز میده ،تا بهت یادآوری می‌کنه که بازی زندگی میتونه به خوشمزگی این بیسکوئیت کرمدار شکلاتی باشه'
+    const categories = [
+      {id:1,title:'اوکوپا',slug:'ocopa', image:'/img/products/ocopa.png',
+        products:[
+          {id:1,category_id:1,image:'/img/products/ocopa vanila.webp',flavor:'وانیل'},
+          {id:2,category_id:1,image:'/img/products/ocopa cocoa.webp',flavor:'شکلات'},
+          {id:3,category_id:1,image:'/img/products/ocopa coconut.webp',flavor:'نارگیل'},
+        ]
       },
-      {
-        image: '/img/ocopa-brown.png',
-        imagem: '/img/ocopa-brown-m.png',
-        titre: 'اوکوپا برنده بازی طعم‌هاست',
-        style: 'background: radial-gradient(76.51% 128.79% at 76.51% 40.33%, #C88D85 0%, #5E3833 100%)',
-        details: ['', ''],
-        link: '',
-        text: 'این بازی میتونه طعم‌های متفاوتی داشته باشه... میتونه پر هیجان و پر از طعم باشه یا فقط به اندازه بهونه‌ای برای خندیدن.برای همین اوکوپا تو طعم‌های مختلف تولید شد\n' +
-            'شکلاتی و اورجینال برای داشتن یه روز قشنگ تا هر بار حس پیروزی رو تجربه کنید\n' +
-            'نارگیلی برای وقتی که میخوای شیرینی بازی کردن یادت نره\n' +
-            'آلبالویی و پرتغالی هم که طعم ترش و شیرینِش، حس شیطنت و لحظه‌های پرانرژی رو تو هر گاز زنده میکنه'
+      {id:2,title:'شکلات صبحانه',slug:'chocolate', image:'/img/products/chocolate.png',
+        products:[
+          {id:4,category_id:2,image:'/img/products/COPA CREAM 300 .webp',flavor:'فندق'}
+        ]
       },
-      {
-        image: '/img/ocopa-pink.png',
-        imagem: '/img/ocopa-pink-m.png',
-        titre: 'همراه همیشگی بازی',
-        style: 'background: radial-gradient(76.69% 88.66% at 23.31% 48.44%, #FF80AC 0%, #BD2057 100%)',
-        details: ['', ''],
-        link: '',
-        text: 'فرقی نداره کجایی یا با کی‌؛ بدون اوکوپا نمیشه\n' +
-            'برای همین تو بسته بندی‌های مختلف تولید شده\n' +
-            'از بسته‌ی اصلی 90 گرمی برای روزهای هیجان انگیز\n' +
-            'تا بسته‌های ۴۰ گرمی، ۲۴ عددی، ۱۲ عددی و ۵ عددی\n' +
-            'که فعلا فقط با طعم‌های محبوب شکلاتی و اورجینال تولید شده'
+      {id:3,title:'بیسکوئیت',slug:'wheat', image:'/img/products/wheat.png',
+        products:[
+          {id:5,category_id:3,image:'/img/products/orange.webp',flavor:'پرتقال'},
+          {id:6,category_id:3,image:'/img/products/coconut.webp',flavor:'نارگیل'}
+        ]
       },
-      {
-        image: '/img/ocopa-orange.png',
-        imagem: '/img/ocopa-orange-m.png',
-        titre: 'یه طعم جهانی، از اینجا تا هرجا',
-        style: 'background: radial-gradient(76.51% 128.79% at 76.51% 40.33%, #FFC87B 0%, #D7820D 100%)',
-        details: ['', ''],
-        link: '',
-        text: 'اوکوپا از دل لحظه‌های ساده شروع شد\n' +
-            'و حالا تو مسیر جهانی شدنه و طعمش، لبخند به صورت خیلیا اورده\n' +
-            'حالا هرجا که باشی،\n' +
-            'یه اوکوپا کنارته تا یادت بندازه:\n' +
-            'زندگیتو بازی کن.'
+      {id:4,title:'ویفر',slug:'wafer',  image:'/img/products/vifer.png',
+        products:[
+          {id:7,category_id:4,image:'/img/products/orange3.webp',flavor:'پرتقال'},
+          {id:7,category_id:4,image:'/img/products/dark.webp',flavor:'شکلات تلخ'},
+          {id:7,category_id:4,image:'/img/products/hazelnut.webp',flavor:'فندق'},
+          {id:7,category_id:4,image:'/img/products/coconut3.webp',flavor:'نارگیل'},
+          {id:7,category_id:4,image:'/img/products/milk.webp',flavor:'شیر'}
+        ]
       },
+      {id:5,title:'پودینگ',slug:'pudding',  image:'/img/products/pouding.png',
+        products:[
+          {id:8,category_id:5,image:'/img/products/pudding vanilla.webp',flavor:'وانیل'},
+          {id:8,category_id:5,image:'/img/products/pudding strawberry.webp',flavor:'توت فرنگی'},
+          {id:8,category_id:5,image:'/img/products/pudding chocolate.webp',flavor:'شکلات'},
+          {id:8,category_id:5,image:'/img/products/pudding coffee.webp',flavor:'قهوه'},
+          {id:8,category_id:5,image:'/img/products/pudding saffron.webp',flavor:'زعفران'},
+
+        ]
+      },
+      {id:6,title:'ژله',slug:'jelly',  image:'/img/products/jelly.png',
+
+        products:[
+          {id:9,category_id:6,image:'/img/products/aloevera.webp',flavor:'الوئه ورا'},
+          {id:9,category_id:6,image:'/img/products/banana.webp',flavor:'موز'},
+          {id:9,category_id:6,image:'/img/products/black berry.webp',flavor:'توت سیاه'},
+          {id:9,category_id:6,image:'/img/products/blue berry.webp',flavor:'بلوبری'},
+          {id:9,category_id:6,image:'/img/products/cantol.webp',flavor:'طالبی'},
+          {id:9,category_id:6,image:'/img/products/cherry.webp',flavor:'گیلاس'},
+          {id:9,category_id:6,image:'/img/products/cola.webp',flavor:'نوشابه'},
+          {id:9,category_id:6,image:'/img/products/grape.webp',flavor:'انگور'},
+          {id:9,category_id:6,image:'/img/products/kiwi.webp',flavor:'کیوی'},
+          {id:9,category_id:6,image:'/img/products/mango.webp',flavor:'انبه'},
+          {id:9,category_id:6,image:'/img/products/orange4.webp',flavor:'پرتقال'},
+          {id:9,category_id:6,image:'/img/products/peach.webp',flavor:'هلو'},
+          {id:9,category_id:6,image:'/img/products/pamegrante.webp',flavor:'انار'},
+          {id:9,category_id:6,image:'/img/products/strawberry.webp',flavor:'توت فرنگی'},
+          {id:9,category_id:6,image:'/img/products/watermelon.webp',flavor:'هندوانه'},
+
+        ]
+      },
+      {id:7,title:'پودینگ فوری',slug:'pudding_fori',  image:'/img/products/pouding-fori.png',
+        products:[
+          {id:9,category_id:6,image:'/img/products/vanilla fori .webp',flavor:'وانیل'},
+          {id:9,category_id:6,image:'/img/products/banana fori .webp',flavor:'موز'},
+          {id:9,category_id:6,image:'/img/products/strawberry fori .webp',flavor:'توت فرنگی'},
+          {id:9,category_id:6,image:'/img/products/cocoa fori .webp',flavor:'شکلات'},
+          {id:9,category_id:6,image:'/img/products/coffee fori .webp',flavor:'قهوه'},        ]
+      },
+      {id:7,title:'کوپا کوپا',slug:'copakopa',  image:'/img/products/copakopa.png',
+        products:[
+          {id:9,category_id:7,image:'/img/products/COPA KOPA DARK.webp',flavor:'شکلات تلخ'},
+          {id:9,category_id:7,image:'/img/products/COPA KOPA MILK.webp',flavor:'شیر'},
+
+          ]
+      },
+
     ];
+    const products = ref ()
+    const route = useRoute()
+    const cat = categories.find((el)=>{
+      return el.slug === route.params.slug;
+    })
+    onBeforeMount(()=>{
+      products.value = cat.products;
+    })
     return {
-      products
+      categories,products,route,cat,
     }
   }
 }

@@ -1,5 +1,6 @@
 <template>
-<div class="container-fluid m-0  row justify-content-center bg-1" style="padding-top:200px">
+
+  <div class="container-fluid m-0  row justify-content-center bg-1" style="padding-top:200px">
   <div class="col-md-10 ">
     <div class="frame w-100 d-grid mb-3 text-center ">
     <div class="align-self-center">
@@ -13,7 +14,6 @@
         <div class="row justify-content-between px-2 "  :class="{'flex-row-reverse':index%2==0}">
           <div class="col-lg-6 text-end position-relative ofx" :class="item.class">
             <img :src="item.image" class="cat-img pt-5" alt="">
-
           </div>
           <div class="col-lg-6 text-start p-5 h-100">
             <p class="title_en">{{ item.title_en }}</p>

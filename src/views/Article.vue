@@ -15,9 +15,7 @@
             <div class="header text-lg-start">
               <img src="/img/making.svg" width="150px" alt="">
               <hr>
-              <pre class="w-100" style=" ">
-              {{ data.text }}
-            </pre>
+              <pre class="w-100 text-justify" style=" ">{{ data.text }}</pre>
             </div>
           </div>
         </div>
@@ -26,9 +24,7 @@
             <div class="header text-lg-start">
               <img src="/img/ingredients.svg" width="150px" alt="">
               <hr>
-              <pre class="w-100" >
-              {{ data.ingredients }}
-            </pre>
+              <pre class="w-100 text-start" >{{ data.ingredients }}</pre>
             </div>
           </div>
         </div>

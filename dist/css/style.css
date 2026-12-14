@@ -1,15 +1,17 @@
 body, html {
-    width: 100%;
     margin: 0 auto;
     direction: rtl !important;
     text-align: right !important;
-    scroll-behavior: smooth;
+    scroll-behavior: smooth !important;
+    scroll-snap-type: y mandatory !important;
     background-color: transparent;
     height: auto;
-    max-width: 1320px;
+    /*max-width: 1320px;*/
     overflow-x: hidden !important;
 }
-
+.scroll-snap-stop{
+    scroll-snap-stop: always !important;
+}
 .homeTitle, .homeTitle span{
     font-family: 'IranYekan extrabold' !important;
 }
@@ -343,7 +345,7 @@ footer {
     width: 400px;
 }
 .top-nav-wrapper{
-    padding: 10px 30px;
+    padding: 5px 30px;
     height: 78px;
     top: 40px;
     background: #FFFFFF57;
@@ -369,8 +371,8 @@ footer {
         width: 295px;
     }
     .top-nav-wrapper{
-        padding: 10px;
-        height: 70px;
+        padding: 5px 10px;
+        height: 60px !important;
         top: 40px;
         background: #FFFFFF57;
         border: 1px solid white;
@@ -564,8 +566,8 @@ body {
 
 .fixed-part-hero {
     top: 0;
-    right: 7%;
-    width: 86%
+    right: 0;
+    width: 100%
 }
 .banner-width{
     width: 100%;
@@ -701,4 +703,74 @@ img{
 .stop-scrolling {
     height: 100vh !important;
     overflow: hidden !important;
+}
+
+
+.top-50-right-0{
+    top: 120px;
+    right:0;
+}
+.h-100-100{
+    height: calc(100% - 200px);
+}
+.cat_bg{
+    background: linear-gradient(
+            45deg,
+            rgba(255, 107, 107, 0.3),
+            rgba(255, 169, 77, 0.3),
+            rgba(255, 224, 102, 0.3),
+            rgba(105, 219, 124, 0.3),
+            rgba(56, 217, 230, 0.3),
+            rgba(116, 143, 252, 0.3),
+            rgba(218, 119, 242, 0.3)
+    );
+
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+
+    -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 95%, transparent),
+    linear-gradient(to bottom, transparent, black 7%, black 95%, transparent);
+
+    -webkit-mask-composite: source-in;
+
+    mask-image: linear-gradient(to right, transparent, black 7%, black 95%, transparent),
+    linear-gradient(to bottom, transparent, black 7%, black 95%, transparent);
+
+    mask-composite: intersect;
+
+    border-radius: 50px;
+}
+@keyframes gradientMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.floating{
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%   { transform: translateY(0) }
+    50%  { transform: translateY(-20px) }
+    100% { transform: translateY(0) }
+}
+.floating1{
+    animation: floating1 5s ease-in-out infinite;
+}
+
+
+.floating2{
+    animation: floating1 3s ease-in-out infinite;
+}
+
+
+@keyframes floating1 {
+    0%   { transform: translateY(0) }
+    30%  { transform: translateY(10px) }
+    60%  { transform: translateY(-20px) }
+    100% { transform: translateY(0) }
+}
+.bg-gradient-main{
+    background: rgba(255, 233, 207, 1) ;
+    );
 }

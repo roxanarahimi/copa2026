@@ -10,21 +10,21 @@
 
     <div class="position-fixed mx-auto vh-100 overflow-hidden fixed-part-hero" style="">
       <div class="position-absolute w-100" style="top: 0; right: 0;">
-        <img src="/img/7.png" style="position:absolute; top:70px; right: 60px; width: 150px" alt="">
-        <img src="/img/5.png" style="position:absolute; top:150px; right: 0; width: 120px" alt="">
-        <img src="/img/4.png" style="position:absolute; top:180px; right: 180px; width: 100px" alt="">
+        <img src="/img/7.png" class="floating" style="position:absolute; top:70px; right: 60px; width: 150px" alt="">
+        <img src="/img/5.png" class="floating1" style="position:absolute; top:150px; right: 0; width: 120px" alt="">
+        <img src="/img/4.png" class="floating2" style="position:absolute; top:180px; right: 180px; width: 100px" alt="">
 
         <img src="/img/sun.png" style="position:absolute; width: 80px" :style="{top:sunTop, right:sunRight}">
 
-        <img src="/img/9.png" style="position:absolute; top:60px; left: 60px; width: 150px" alt="">
-        <img src="/img/6.png" style="position:absolute; top:150px; left: 0; width: 120px" alt="">
-        <img src="/img/8.png" style="position:absolute; top:180px; left: 190px; width: 100px" alt="">
+        <img src="/img/9.png" class="floating2" style="position:absolute; top:60px; left: 60px; width: 150px" alt="">
+        <img src="/img/6.png" class="floating" style="position:absolute; top:150px; left: 0; width: 120px" alt="">
+        <img src="/img/8.png" class="floating1" style="position:absolute; top:180px; left: 190px; width: 100px" alt="">
       </div>
 
-      <!--        <div class="hero d-grid vh-100 overflow-hidden mx-auto" style="position: fixed; bottom:0; width: 100%">-->
-      <div class="align-self-end mx-auto vh-100 d-grid h-100 overflow-hidden position-relative">
-        <div class=" justify-content-end position-absolute bottom-0 d-none d-lg-block">
-          <img src="/img/copa.png" class="banner-width position-relative" >
+
+      <div class="align-self-end mx-auto vh-100 d-grid h-100 overflow-hidden position-relative w-100">
+        <div class=" justify-content-end position-absolute bottom-0 d-none w-100 d-lg-block">
+          <img src="/img/copa.png" class="banner-width position-relative w-100" >
           <img :src="`/img/car2/${String(currentFrame).padStart(4, '0')}.webp`" class="w-100 position-absolute car d-none d-md-block" :style="{ transform:scale,top:carTop,right:carRight }" style="z-index: 20;"  >
         </div>
         <div class=" justify-content-end position-absolute bottom-0 h-auto d-lg-none" >
@@ -32,17 +32,10 @@
           <img :src="`/img/car2/${String(currentFrame).padStart(4, '0')}.webp`" class="w-100 position-absolute car d-md-none" :style="{ transform:scaleM,top:carTopM,right:carRightM }" style="z-index: 20;"  >
         </div>
       </div>
-      <!--        </div>-->
-
-<!--      <div class=" position-fixed mx-auto fixed-part-hero">-->
-<!--        <nav-bar/>-->
-<!--      </div>-->
     </div>
 
   </div>
-<!--  <div class="position-fixed w-100 " style="top: 0; left: 0;height: 100vh">-->
-<!--    <img :src="`/img/car2/${String(currentFrame).padStart(4, '0')}.webp`" class="w-100 position-absolute car d-md-none" :style="{ transform: scaleM,top:carTopM,right:carRightM }" style="z-index: 20;"  >-->
-<!--  </div>-->
+
   <div v-if="content" class="content text-center mx-auto w-100 homeTxt" style="z-index: 2000">
     <div class="mx-auto text-justify" style="color:black;max-width: 500px;">
       <h2 class="mx-auto homeTitle text-center">{{ content.titleBlack }}<span class="color-red">{{
@@ -102,7 +95,7 @@ const contents = [
 
 ];
 const content = ref(contents[0])
-const sunTop = ref('30vh');
+const sunTop = ref('25vh');
 const sunRight = ref('5%');
 const height = window.innerHeight;
 const scale = ref('scale(0.95)');
@@ -129,7 +122,7 @@ const bgColor = computed(() => {
   }
 
   if (scrollY.value < 2 * height) {
-    sunTop.value = '20vh';
+    sunTop.value = '15vh';
     sunRight.value = '25%';
     // document.querySelector('.btn-red')?.classList.remove('btn-red');
     // document.querySelector('#top-about')?.classList.add('btn-red');
@@ -145,7 +138,7 @@ const bgColor = computed(() => {
     return "#CFE8FF";
   }
   if (scrollY.value < 3 * height) {
-    sunTop.value = '10vh';
+    sunTop.value = '5vh';
     sunRight.value = '50%';
     // document.querySelector('.btn-red')?.classList.remove('btn-red');
     // document.querySelector('#top-products')?.classList.add('btn-red');
@@ -162,7 +155,7 @@ const bgColor = computed(() => {
     return "#00a7d5";
   }
   if (scrollY.value < 4 * height) {
-    sunTop.value = '25vh';
+    sunTop.value = '20vh';
     sunRight.value = '70%';
     // document.querySelector('.btn-red')?.classList.remove('btn-red');
     // document.querySelector('#top-contact')?.classList.add('btn-red');
@@ -177,7 +170,7 @@ const bgColor = computed(() => {
     return "#FFBC92";
   }
 
-  sunTop.value = '50vh';
+  sunTop.value = '45vh';
   sunRight.value = '100%';
   // document.querySelector('.btn-red')?.classList.remove('btn-red');
   // document.querySelector('#top-blog')?.classList.add('btn-red');

@@ -25,7 +25,7 @@ const routes = [
     component: () => import(/* webpackChunkName: "products" */ '../views/Categories.vue')
   },
   {
-    path: '/category/:id',
+    path: '/category/:slug',
     name: 'category',
     props:true,
     params:true,
