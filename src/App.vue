@@ -3,7 +3,9 @@
 
     <router-view/>
     <nav-bar/>
-    <the-footer />
+   <div v-if="route.name != 'home'">
+     <the-footer />
+   </div>
   </div>
 
 </template>
@@ -11,10 +13,12 @@
 <script>
 import NavBar from "@/components/NavBar.vue";
 import TheFooter from "@/components/Footer.vue";
+import {useRoute} from "vue-router";
 
 export default {
   components: {NavBar,TheFooter},
   setup() {
+    const route = useRoute()
     const info = {
       "articles":
           [
@@ -482,7 +486,7 @@ export default {
             }
           ]
     }
-    return{ info }
+    return{ info,route }
   }
 }
 </script>
