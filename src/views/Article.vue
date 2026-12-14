@@ -92,10 +92,6 @@
         </div>
       </div>
     </div>
-
-    <div class="col-10 px-0">
-      <the-footer/>
-    </div>
   </div>
 </template>
 <script>

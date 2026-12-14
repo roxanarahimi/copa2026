@@ -3,15 +3,17 @@
 
     <router-view/>
     <nav-bar/>
+    <the-footer />
   </div>
 
 </template>
 
 <script>
 import NavBar from "@/components/NavBar.vue";
+import TheFooter from "@/components/Footer.vue";
 
 export default {
-  components: {NavBar},
+  components: {NavBar,TheFooter},
   setup() {
     const info = {
       "articles":

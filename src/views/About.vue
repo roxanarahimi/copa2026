@@ -1,5 +1,5 @@
 <template>
-  <div class="container-fluid m-0 px-0 row justify-content-center bg-1" style=" padding-top:200px">
+  <div class="container-fluid m-0 px-0 row justify-content-center bg-1 text-justify" style=" padding-top:200px">
     <div class="col-10 ">
 
       <div class="row justify-content-center">
@@ -45,10 +45,10 @@
       </div>
 
     </div>
-    <div class="col-md-10 row justify-content-center">
+    <div class="col-11 col-md-10 row justify-content-center">
       <div class=" text-center">
         <img src="/img/title4.svg" class="img-title" alt="">
-        <p class="section-text px-5">محصولات کوپا بر اساس سخت‌گیرانه‌ترین استانداردهای ملی و بین‌المللی تولید می‌شوند —
+        <p class=" px-5">محصولات کوپا بر اساس سخت‌گیرانه‌ترین استانداردهای ملی و بین‌المللی تولید می‌شوند —
           از انتخاب مواد اولیه تا
           کنترل نهایی کیفیت، هر مرحله زیر نظر متخصصان انجام می‌شود.</p>
 
@@ -86,27 +86,22 @@
         </div>
       </div>
     </div>
-    <div class="col-11 ">
       <div class="row justify-content-center ">
-        <div class="col-md-12 text-center mb-5">
+        <div class="row">
+        <div class="col-11 col-md-12 text-center mb-5">
           <img class="img-title" src="/img/title6.svg" alt="">
         </div>
-        <p class="section-text mb-5">
+        <p class=" text-center mb-5">
           محصولات کوپا بر اساس سخت‌گیرانه‌ترین استانداردهای ملی و بین‌المللی تولید می‌شوند — از انتخاب مواد اولیه تا
           کنترل نهایی کیفیت، هر مرحله زیر نظر متخصصان انجام می‌شود.
         </p>
-        <div class="row ">
-          <div class="s-section col-12 justify-content-md-between row">
+          <div class="row  m-0 s-section justify-content-md-between">
             <div v-for="item in standards" class=" col-6 col-md-2 text-center d-grid">
               <img width="45px" :src="item.image" class="align-self-end mx-auto">
               <p class="align-self-end fs-12">{{ item.text }}</p>
             </div>
           </div>
-        </div>
       </div>
-    </div>
-    <div class="col-10 px-0">
-      <the-footer/>
     </div>
   </div>
 </template>
@@ -167,5 +162,7 @@ export default {
 
 
 <style scoped>
-
+p{
+  text-align: justify !important;
+}
 </style>

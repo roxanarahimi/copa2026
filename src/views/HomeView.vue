@@ -10,15 +10,15 @@
 
     <div class="position-fixed mx-auto vh-100 overflow-hidden fixed-part-hero" style="">
       <div class="position-absolute w-100" style="top: 0; right: 0;">
-        <img src="/img/7.png" class="floating" style="position:absolute; top:70px; right: 60px; width: 150px" alt="">
-        <img src="/img/5.png" class="floating1" style="position:absolute; top:150px; right: 0; width: 120px" alt="">
-        <img src="/img/4.png" class="floating2" style="position:absolute; top:180px; right: 180px; width: 100px" alt="">
+        <img src="/img/7.png" class="floating" style="position:absolute; top:70px; right: 60px; width: 180px!important" alt="">
+        <img src="/img/5.png" class="floating1" style="position:absolute; top:150px; right: 0; width: 70px!important" alt="">
+        <img src="/img/4.png" class="floating2" style="position:absolute; top:180px; right: 180px; width: 110px!important" alt="">
 
         <img src="/img/sun.png" style="position:absolute; width: 80px" :style="{top:sunTop, right:sunRight}">
 
-        <img src="/img/9.png" class="floating2" style="position:absolute; top:60px; left: 60px; width: 150px" alt="">
-        <img src="/img/6.png" class="floating" style="position:absolute; top:150px; left: 0; width: 120px" alt="">
-        <img src="/img/8.png" class="floating1" style="position:absolute; top:180px; left: 190px; width: 100px" alt="">
+        <img src="/img/9.png" class="floating2" style="position:absolute; top:60px; left: 60px; width: 110px!important" alt="">
+        <img src="/img/6.png" class="floating" style="position:absolute; top:150px; left: 0; width: 150px!important" alt="">
+        <img src="/img/8.png" class="floating1" style="position:absolute; top:180px; left: 190px; width: 160px!important" alt="">
       </div>
 
 

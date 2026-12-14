@@ -12,32 +12,14 @@ const routes = [
     name: 'about',
     component: () => import(/* webpackChunkName: "about" */ '../views/About.vue')
   },
-  // {
-  //   path: '/categories',
-  //   name: 'categories',
-  //   component: () => import(/* webpackChunkName: "categories" */ '../views/Categories.vue')
-  // },
-  {
-    path: '/products',
-    name: 'products',
-    props:true,
-    params:true,
-    component: () => import(/* webpackChunkName: "products" */ '../views/Categories.vue')
-  },
   {
     path: '/category/:slug',
     name: 'category',
     props:true,
     params:true,
     component: () => import(/* webpackChunkName: "category" */ '../views/Category.vue')
-  }
-  ,{
-    path: '/product/:id',
-    name: 'product',
-    props:true,
-    params:true,
-    component: () => import(/* webpackChunkName: "product" */ '../views/Product.vue')
   },
+
   {
     path: '/contact',
     name: 'contact',

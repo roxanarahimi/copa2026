@@ -17,7 +17,6 @@
     </div>
     </div>
   </div>
-  <the-footer />
 
 </template>
 <script>
