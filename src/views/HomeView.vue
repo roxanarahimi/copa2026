@@ -24,12 +24,12 @@
 
       <div class="align-self-end mx-auto vh-100 d-grid h-100 overflow-hidden position-relative w-100">
         <div class=" justify-content-end position-absolute bottom-0 d-none w-100 d-lg-block">
-          <img src="/img/copa.png" class="banner-width position-relative w-100" >
-          <img :src="`/img/car2/${String(currentFrame).padStart(4, '0')}.webp`" class="w-100 position-absolute car d-none d-md-block" :style="{ transform:scale,top:carTop,right:carRight }" style="z-index: 20;"  >
+          <img src="/img/copa1.png" class="banner-width position-relative w-100" >
+          <img :src="`/img/car2/${String(currentFrame).padStart(4, '0')}.webp`" class="w-100 position-absolute car d-none d-md-block" :style="{ transform:scale,top:carTop,right:carRight }" style="z-index: 200000000;"  >
         </div>
         <div class=" justify-content-end position-absolute bottom-0 h-auto d-lg-none" >
-          <img src="/img/copaM.png" class="banner-width  position-relative"  >
-          <img :src="`/img/car2/${String(currentFrame).padStart(4, '0')}.webp`" class="w-100 position-absolute car d-md-none" :style="{ transform:scaleM,top:carTopM,right:carRightM }" style="z-index: 20;"  >
+          <img src="/img/copa1M.png" class="banner-width  position-relative"  >
+          <img :src="`/img/car2/${String(currentFrame).padStart(4, '0')}.webp`" class="w-100 position-absolute car d-md-none" :style="{ transform:scaleM,top:carTopM,right:carRightM }" style="z-index: 200;"  >
         </div>
       </div>
     </div>
@@ -103,87 +103,37 @@ const carTop = ref('-35%');
 const carRight = ref('-5%');
 
 const scaleM = ref('scale(1)');
-const carTopM = ref('-11%');
-const carRightM = ref('-5%');
+const carTopM = ref('-26%');
+const carRightM = ref('-6%');
 
 const bgColor = computed(() => {
   if (scrollY.value < height) {
-    // sunTop.value = '30vh';
-    // sunRight.value = '5%';
-
-    // scaleM.value = 'scale(1.1)';
-    // carTopM.value = '-15.5%';
-    // carRightM.value = '-5%';
-
     content.value = {};
-    // document.querySelector('.btn-red')?.classList.remove('btn-red');
-    // document.querySelector('#top-home')?.classList.add('btn-red');
     return "#FFE9CF";
   }
 
   if (scrollY.value < 2 * height) {
     sunTop.value = '15vh';
     sunRight.value = '25%';
-    // document.querySelector('.btn-red')?.classList.remove('btn-red');
-    // document.querySelector('#top-about')?.classList.add('btn-red');
     content.value = contents[0];
-
-    // width.value = 'scale(1.2)'
-    // scale.value = 'scale(0.9)'
-    // carTop.value = '-38%'
-    // carRight.value = '-4%'
-    // scaleM.value = 'scale(1.1)';
-    // carTopM.value = '-16%';
-    // carRightM.value = '-10%';
     return "#CFE8FF";
   }
   if (scrollY.value < 3 * height) {
     sunTop.value = '5vh';
     sunRight.value = '50%';
-    // document.querySelector('.btn-red')?.classList.remove('btn-red');
-    // document.querySelector('#top-products')?.classList.add('btn-red');
     content.value = contents[1];
-
-    // width.value = 'scale(1.1)'
-    // scale.value = 'scale(0.9)'
-    // carTop.value = '-38%'
-    // carRight.value = '-4%'
-    //
-    // scaleM.value = 'scale(1.3)';
-    // carTopM.value = '-16%';
-    // carRightM.value = '-12%';
     return "#00a7d5";
   }
   if (scrollY.value < 4 * height) {
     sunTop.value = '20vh';
     sunRight.value = '70%';
-    // document.querySelector('.btn-red')?.classList.remove('btn-red');
-    // document.querySelector('#top-contact')?.classList.add('btn-red');
     content.value = contents[2];
-    // width.value = 'scale(1.05)'
-    // scale.value = 'scale(0.8)'
-    // carTop.value = '-37%'
-    // carRight.value = '-3%'
-    // scaleM.value = 'scale(1.3)';
-    // carTopM.value = '-12%';
-    // carRightM.value = '-20%';
     return "#FFBC92";
   }
 
   sunTop.value = '45vh';
   sunRight.value = '100%';
-  // document.querySelector('.btn-red')?.classList.remove('btn-red');
-  // document.querySelector('#top-blog')?.classList.add('btn-red');
-
-  content.value = contents[3];
-
-  // width.value = 'scale(1)'
-  // scale.value = 'scale(0.8)'
-  // carTop.value = '-36%'
-  // carRight.value = '-3%'
-  // scaleM.value = 'scale(1.3)';
-  // carTopM.value = '-12%';
-  // carRightM.value = '-20%';
+ content.value = contents[3];
   return "#104970";
 
 
@@ -210,8 +160,6 @@ const handleScroll3 = () => {
 }
 
 onBeforeMount(async () => {
-  // const img0 = new Image();
-  // img0.src='/img/loader.svg'
   const img1 = new Image();
   img1.src='/img/copaM.png'
   const promises = []
@@ -232,14 +180,7 @@ onBeforeMount(async () => {
 
 })
 onMounted(() => {
-
-
   window.addEventListener("scroll", handleScroll);
-  // for (let i = 1; i <= 180; i++) {
-  //   const img = new Image()
-  //   img.src = `/img/car/Comp_${String(i).padStart(5, '0')}.png`
-  // }
-
   window.addEventListener('scroll', handleScroll3)
 });
 
